@@ -86,6 +86,7 @@ Use `--no-infer` to keep every value a string.
 | `--skip N` / `--limit N` | row window |
 | `--null-value S` | cells equal to S become `null` |
 | `--stats` | row/column counts to stderr |
+| `--empty-string` | keep empty cells as `""` instead of `null` |
 
 Duplicate or blank headers are renamed (`a`, `a_2`, `col3`) so no column
 is silently dropped. Short rows are padded with `null`.

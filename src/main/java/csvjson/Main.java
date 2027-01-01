@@ -165,7 +165,7 @@ public final class Main {
                 List<TypeInfer.Value> values = new ArrayList<>(selected.size());
                 for (int index : selected) {
                     String cell = index < row.size() ? row.get(index) : "";
-                    values.add(TypeInfer.infer(cell, o.inferTypes, o.nullValue));
+                    values.add(TypeInfer.infer(cell, o.inferTypes, o.nullValue, o.emptyAsString));
                 }
                 writer.writeRow(selectedKeys, values);
                 written++;

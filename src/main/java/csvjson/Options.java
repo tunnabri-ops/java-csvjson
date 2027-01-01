@@ -16,6 +16,7 @@ public final class Options {
     public boolean ndjson;
     public boolean inferTypes = true;
     public boolean stats;
+    public boolean emptyAsString;
     public long skipRows;
     public long limitRows = -1;       // -1 means no limit
     public List<String> columns;      // null means all columns
@@ -45,6 +46,7 @@ public final class Options {
                       --limit N       output at most N data rows
                       --null-value S  treat cells equal to S as JSON null
                       --stats         print row/column counts to stderr
+                      --empty-string  keep empty cells as "" instead of null
                   -h, --help          show this help
                   -V, --version       show version
 
@@ -75,6 +77,7 @@ public final class Options {
                 case "--ndjson" -> o.ndjson = true;
                 case "--no-infer" -> o.inferTypes = false;
                 case "--stats" -> o.stats = true;
+                case "--empty-string" -> o.emptyAsString = true;
                 case "-o", "--output" -> o.outputFile = value(args, ++i, inline, arg);
                 case "-d", "--delimiter" -> o.delimiter = parseDelimiter(value(args, ++i, inline, arg));
                 case "--columns" -> o.columns = parseColumns(value(args, ++i, inline, arg));

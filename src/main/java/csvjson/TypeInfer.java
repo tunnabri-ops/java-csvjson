@@ -33,7 +33,15 @@ public final class TypeInfer {
     }
 
     public static Value infer(String cell, boolean inferTypes, String nullValue) {
-        if (cell.isEmpty() || (nullValue != null && cell.equals(nullValue))) {
+        return infer(cell, inferTypes, nullValue, false);
+    }
+
+    public static Value infer(String cell, boolean inferTypes, String nullValue,
+                              boolean emptyAsString) {
+        if (cell.isEmpty()) {
+            return emptyAsString ? new Value.Str("") : new Value.Null();
+        }
+        if (nullValue != null && cell.equals(nullValue)) {
             return new Value.Null();
         }
         if (!inferTypes) {

@@ -81,6 +81,8 @@ public final class CsvJsonTest {
     private static void inferenceTests() {
         check("empty is null", infer(""), "null");
         check("null marker", infer("N/A"), "null");
+        check("empty as string",
+                TypeInfer.infer("", true, null, true), new TypeInfer.Value.Str(""));
         check("boolean", infer("True"), "bool:true");
         check("integer", infer("42"), "num:42");
         check("negative decimal", infer("-1.50"), "num:-1.50");
