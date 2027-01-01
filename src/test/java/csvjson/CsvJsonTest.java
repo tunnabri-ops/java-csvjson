@@ -105,7 +105,7 @@ public final class CsvJsonTest {
                     ? java.util.stream.IntStream.rangeClosed(1, header.size())
                             .mapToObj(i -> "col" + i).toList()
                     : Main.dedupe(header);
-            JsonWriter writer = new JsonWriter(out, o.pretty, o.ndjson);
+            JsonWriter writer = new JsonWriter(out, o.pretty, o.ndjson, o.indent);
             writer.begin();
             List<String> row = o.noHeader ? header : parser.nextRow();
             while (row != null) {
@@ -130,6 +130,13 @@ public final class CsvJsonTest {
         check("pretty conversion",
                 convert("a,b\n1,x\n", pretty),
                 "[\n  {\n    \"a\": 1,\n    \"b\": \"x\"\n  }\n]\n");
+
+        Options indent4 = new Options();
+        indent4.pretty = true;
+        indent4.indent = 4;
+        check("pretty indent 4",
+                convert("a\n1\n", indent4),
+                "[\n    {\n        \"a\": 1\n    }\n]\n");
 
         Options ndjson = new Options();
         ndjson.ndjson = true;
@@ -169,6 +176,9 @@ public final class CsvJsonTest {
         check("unknown flag rejected", throwsError(() -> Options.parse(new String[]{"--nope"})), true);
         check("pretty+ndjson rejected",
                 throwsError(() -> Options.parse(new String[]{"--pretty", "--ndjson"})), true);
+        check("indent parsed", Options.parse(new String[]{"--indent", "4"}).indent, 4);
+        check("bad indent rejected",
+                throwsError(() -> Options.parse(new String[]{"--indent", "9"})), true);
         check("bad limit rejected",
                 throwsError(() -> Options.parse(new String[]{"--limit", "many"})), true);
     }

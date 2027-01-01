@@ -54,7 +54,7 @@ public final class Main {
             PushbackReader pushback = new PushbackReader(new BufferedReader(raw), 8192);
             char delimiter = o.delimiter != null ? o.delimiter : sniffDelimiter(pushback);
             try (CsvParser parser = new CsvParser(pushback, delimiter)) {
-                run(parser, new JsonWriter(out, o.pretty, o.ndjson), o);
+                run(parser, new JsonWriter(out, o.pretty, o.ndjson, o.indent), o);
             }
         }
     }

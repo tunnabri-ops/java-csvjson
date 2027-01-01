@@ -10,6 +10,7 @@ public final class Options {
     public Character delimiter;       // null means auto-detect
     public boolean noHeader;
     public boolean pretty;
+    public int indent = 2;
     public boolean ndjson;
     public boolean inferTypes = true;
     public boolean stats;
@@ -31,7 +32,8 @@ public final class Options {
                   -o, --output FILE   write to FILE instead of stdout
                   -d, --delimiter C   field delimiter (default: auto-detect , ; tab |)
                       --no-header     first row is data; keys become col1, col2, ...
-                      --pretty        pretty-print with 2-space indent
+                      --pretty        pretty-print (indent set by --indent)
+                      --indent N      spaces per indent level with --pretty (0-8, default 2)
                       --ndjson        one JSON object per line
                       --no-infer      keep every value as a string
                       --columns A,B   only output these columns (by header name)
@@ -65,6 +67,7 @@ public final class Options {
                 case "-V", "--version" -> throw new VersionRequested();
                 case "--no-header" -> o.noHeader = true;
                 case "--pretty" -> o.pretty = true;
+                case "--indent" -> o.indent = parseIndent(value(args, ++i, inline, arg));
                 case "--ndjson" -> o.ndjson = true;
                 case "--no-infer" -> o.inferTypes = false;
                 case "--stats" -> o.stats = true;
@@ -135,6 +138,18 @@ public final class Options {
             throw new IllegalArgumentException("--columns needs at least one column name");
         }
         return cols;
+    }
+
+    private static int parseIndent(String s) {
+        try {
+            int n = Integer.parseInt(s);
+            if (n < 0 || n > 8) {
+                throw new NumberFormatException();
+            }
+            return n;
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("--indent must be between 0 and 8, got '" + s + "'");
+        }
     }
 
     private static long parseCount(String s, String flag) {

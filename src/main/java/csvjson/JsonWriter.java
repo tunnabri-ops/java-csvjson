@@ -12,12 +12,18 @@ public final class JsonWriter {
     private final Writer out;
     private final boolean pretty;
     private final boolean ndjson;
+    private final int indent;
     private boolean firstRow = true;
 
     public JsonWriter(Writer out, boolean pretty, boolean ndjson) {
+        this(out, pretty, ndjson, 2);
+    }
+
+    public JsonWriter(Writer out, boolean pretty, boolean ndjson, int indent) {
         this.out = out;
         this.pretty = pretty;
         this.ndjson = ndjson;
+        this.indent = indent;
     }
 
     public void begin() throws IOException {
@@ -33,9 +39,9 @@ public final class JsonWriter {
         }
         firstRow = false;
         if (pretty) {
-            out.write("  {\n");
+            out.write(" ".repeat(indent) + "{\n");
             for (int i = 0; i < keys.size(); i++) {
-                out.write("    ");
+                out.write(" ".repeat(indent * 2));
                 writeString(keys.get(i));
                 out.write(": ");
                 writeValue(values.get(i));
@@ -44,7 +50,7 @@ public final class JsonWriter {
                 }
                 out.write("\n");
             }
-            out.write("  }");
+            out.write(" ".repeat(indent) + "}");
         } else {
             out.write("{");
             for (int i = 0; i < keys.size(); i++) {
