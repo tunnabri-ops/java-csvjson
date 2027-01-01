@@ -178,6 +178,7 @@ public final class CsvJsonTest {
         check("unknown flag rejected", throwsError(() -> Options.parse(new String[]{"--nope"})), true);
         check("pretty+ndjson rejected",
                 throwsError(() -> Options.parse(new String[]{"--pretty", "--ndjson"})), true);
+        check("keys flag parsed", Options.parse(new String[]{"--keys"}).keysOnly, true);
         check("rename parsed", Options.parse(new String[]{"--rename", "name=full_name", "--rename=age=years"}).renames,
                 java.util.Map.of("name", "full_name", "age", "years"));
         check("bad rename rejected",

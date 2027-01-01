@@ -149,6 +149,11 @@ public final class Main {
             }
         }
 
+        if (o.keysOnly) {
+            writer.writeKeys(selectedKeys);
+            return;
+        }
+
         writer.begin();
         long read = 0;
         long written = 0;

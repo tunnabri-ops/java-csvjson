@@ -26,6 +26,19 @@ public final class JsonWriter {
         this.indent = indent;
     }
 
+    /** Print the selected column names as one JSON array line. */
+    public void writeKeys(List<String> keys) throws IOException {
+        out.write("[");
+        for (int i = 0; i < keys.size(); i++) {
+            if (i > 0) {
+                out.write(",");
+            }
+            writeString(keys.get(i));
+        }
+        out.write("]\n");
+        out.flush();
+    }
+
     public void begin() throws IOException {
         if (!ndjson) {
             out.write(pretty ? "[\n" : "[");

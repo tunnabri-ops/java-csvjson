@@ -17,6 +17,7 @@ public final class Options {
     public boolean inferTypes = true;
     public boolean stats;
     public boolean emptyAsString;
+    public boolean keysOnly;
     public long skipRows;
     public long limitRows = -1;       // -1 means no limit
     public List<String> columns;      // null means all columns
@@ -47,6 +48,7 @@ public final class Options {
                       --null-value S  treat cells equal to S as JSON null
                       --stats         print row/column counts to stderr
                       --empty-string  keep empty cells as "" instead of null
+                      --keys          print column names as a JSON array and exit
                   -h, --help          show this help
                   -V, --version       show version
 
@@ -78,6 +80,7 @@ public final class Options {
                 case "--no-infer" -> o.inferTypes = false;
                 case "--stats" -> o.stats = true;
                 case "--empty-string" -> o.emptyAsString = true;
+                case "--keys" -> o.keysOnly = true;
                 case "-o", "--output" -> o.outputFile = value(args, ++i, inline, arg);
                 case "-d", "--delimiter" -> o.delimiter = parseDelimiter(value(args, ++i, inline, arg));
                 case "--columns" -> o.columns = parseColumns(value(args, ++i, inline, arg));
