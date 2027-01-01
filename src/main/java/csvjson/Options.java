@@ -1,7 +1,9 @@
 package csvjson;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 /** Command-line options for csvjson. */
 public final class Options {
@@ -18,6 +20,7 @@ public final class Options {
     public long limitRows = -1;       // -1 means no limit
     public List<String> columns;      // null means all columns
     public String nullValue;          // cell text treated as JSON null
+    public Map<String, String> renames = new LinkedHashMap<>(); // header -> output key
 
     public static final String VERSION = "1.0.0";
 
@@ -37,6 +40,7 @@ public final class Options {
                       --ndjson        one JSON object per line
                       --no-infer      keep every value as a string
                       --columns A,B   only output these columns (by header name)
+                      --rename A=B    rename output key A to B (repeatable)
                       --skip N        skip N data rows
                       --limit N       output at most N data rows
                       --null-value S  treat cells equal to S as JSON null
@@ -74,6 +78,7 @@ public final class Options {
                 case "-o", "--output" -> o.outputFile = value(args, ++i, inline, arg);
                 case "-d", "--delimiter" -> o.delimiter = parseDelimiter(value(args, ++i, inline, arg));
                 case "--columns" -> o.columns = parseColumns(value(args, ++i, inline, arg));
+                case "--rename" -> parseRename(o, value(args, ++i, inline, arg));
                 case "--skip" -> o.skipRows = parseCount(value(args, ++i, inline, arg), arg);
                 case "--limit" -> o.limitRows = parseCount(value(args, ++i, inline, arg), arg);
                 case "--null-value" -> o.nullValue = value(args, ++i, inline, arg);
@@ -98,6 +103,14 @@ public final class Options {
             throw new IllegalArgumentException("--columns needs a header row; drop --no-header");
         }
         return o;
+    }
+
+    private static void parseRename(Options o, String s) {
+        int eq = s.indexOf('=');
+        if (eq <= 0 || eq == s.length() - 1) {
+            throw new IllegalArgumentException("--rename expects OLD=NEW, got '" + s + "'");
+        }
+        o.renames.put(s.substring(0, eq).trim(), s.substring(eq + 1).trim());
     }
 
     private static String value(String[] args, int index, String inline, String flag) {

@@ -30,6 +30,7 @@ csvjson people.csv
 csvjson --pretty people.csv
 csvjson --pretty --indent 4 people.csv
 csvjson --columns name,age people.csv
+csvjson --rename name=full_name people.csv
 csvjson --ndjson data.csv > data.jsonl
 cat data.tsv | csvjson              # delimiter auto-detected
 csvjson --skip 10 --limit 100 big.csv
@@ -81,6 +82,7 @@ Use `--no-infer` to keep every value a string.
 | `--ndjson` | one JSON object per line |
 | `--no-infer` | all values stay strings |
 | `--columns A,B` | only these columns |
+| `--rename A=B` | rename output key `A` to `B` (repeatable) |
 | `--skip N` / `--limit N` | row window |
 | `--null-value S` | cells equal to S become `null` |
 | `--stats` | row/column counts to stderr |

@@ -134,6 +134,21 @@ public final class Main {
             }
         }
 
+        // Apply --rename to the output keys (input names stay for --columns).
+        for (int i = 0; i < selectedKeys.size(); i++) {
+            String renamed = o.renames.get(selectedKeys.get(i));
+            if (renamed != null) {
+                selectedKeys.set(i, renamed);
+            }
+        }
+        for (String old : o.renames.keySet()) {
+            if (!keys.contains(old)) {
+                throw new IllegalArgumentException(
+                        "cannot rename '" + old + "': no such column; available: "
+                                + String.join(", ", keys));
+            }
+        }
+
         writer.begin();
         long read = 0;
         long written = 0;
